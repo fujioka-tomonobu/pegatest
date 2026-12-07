@@ -15,8 +15,13 @@
 }
 
 .io-footer {
+	/**
 	position: fixed;
+	*/
 	width: 100%;
+    position: fixed !important;
+    top: auto !important;
+    bottom: 0 !important;
 }
 
 .birthdate-select {
@@ -56,6 +61,12 @@ select {
 	font-size: 14px !important;
 	margin-bottom: 2px !important;
 }
+
+.error-messages {
+	font-size: 14px !important;
+    margin-bottom: 2px !important;
+}
+
 /* Desktop (1281px and up) */
 @media screen and (min-width: 1281px) {
 	.hide-for-large {
@@ -228,6 +239,7 @@ select {
 	.onlySmartphone {
 		display: none !important;
 	}
+
 }
 input.application-input-num3,
 input.application-input-num4,
@@ -356,4 +368,197 @@ input.application-input-auth-code {
 	max-width: 100%;
 	white-space: normal;
 	overflow-wrap: break-word;
+}
+
+/* =========================================================================
+ * iPhone Safari 専用: フッタ下に本文が透けて見える問題への対応
+ *
+ * 原因:
+ *   iOS 26 の Safari は、下部バー(ツールバー)の下にもページ本文を描画する。
+ *   position: fixed のフッタは「バーの上端まで」にしか描画できないため、
+ *   スクロールでバーが縮むと、フッタとバーの間に本文が透けて見える。
+ *
+ * 対応:
+ *   ページ本体(body)はスクロールさせず、本文(.io-contents)だけを内側で
+ *   スクロールさせる。ヘッダ/フッタは固定ではなく通常の並び(flex)にする。
+ *   body がスクロールしないため、本文がバーの下へ回り込まなくなる。
+ *   (引き換えに、iPhone では Safari の下部バーが縮まなくなる)
+ *
+ * 適用範囲:
+ *   - @supports (-webkit-touch-callout: none) … iOS(WebKit)のみ
+ *   - 幅480px以下(縦向き) または 高さ480px以下(横向き) … iPhone のみ
+ *     ※ iPad は未検証のため対象外。必要なら下の @media を広げる。
+ *   Windows / Android / Mac の Chrome・Edge・Safari には影響しない。
+ *
+ * 前提とするDOM構造(全画面共通):
+ *   body > .sticky-container > #io-header
+ *   body > form > .io-contents
+ *   body > form > .sticky-container > #io-footer
+ * ========================================================================= */
+@supports (-webkit-touch-callout: none) {
+	@media screen and (max-width: 480px), screen and (max-height: 480px) {
+		html {
+			height: 100%;
+		}
+		body {
+			display: flex;
+			flex-direction: column;
+			height: 100%;
+			height: 100dvh;
+			overflow: hidden;
+		}
+
+		/* ヘッダ: 固定をやめて通常の並びにする(高さはJSの固定値ではなく内容に合わせる) */
+		body > .sticky-container {
+			flex: 0 0 auto;
+			height: auto !important;
+		}
+		#io-header {
+			position: relative !important;
+			top: auto !important;
+			transform: none !important;
+		}
+
+		/* form: 残りの高さをすべて使い、中を縦に並べる */
+		body > form {
+			flex: 1 1 auto;
+			min-height: 0;
+			display: flex;
+			flex-direction: column;
+		}
+
+		/* 本文: ここだけがスクロールする */
+		body > form > .io-contents {
+			flex: 1 1 auto;
+			min-height: 0;
+			overflow-y: auto;
+			-webkit-overflow-scrolling: touch;
+			overscroll-behavior-y: contain;
+			padding-bottom: 16px;
+		}
+
+		/* フッタ: 固定をやめて本文の下に置く */
+		body > form > .sticky-container {
+			flex: 0 0 auto;
+			height: auto !important;
+		}
+		#io-footer {
+			position: relative !important;
+			top: auto !important;
+			bottom: auto !important;
+			transform: none !important;
+		}
+	}
+}
+
+input.application-input-num3,
+input.application-input-num4,
+input.application-input-num6,
+input.application-input-num7,
+input.application-input-txt10,
+input.application-input-txt20,
+input.application-input-txt30,
+input.application-input-txt50 {
+    box-sizing: border-box;
+    max-width: 100%;
+    flex: 0 0 auto;
+}
+
+input.application-input-num3 {
+    --application-input-width: 3.8em;
+    width: 3.8em;
+}
+
+input.application-input-num4 {
+    --application-input-width: 4.4em;
+    width: 4.4em;
+}
+
+input.application-input-num6 {
+    --application-input-width: 5.6em;
+    width: 5.6em;
+}
+
+input.application-input-num7 {
+    --application-input-width: 6.2em;
+    width: 6.2em;
+}
+
+input.application-input-txt10 {
+    --application-input-width: 12em;
+    width: 12em;
+}
+
+input.application-input-txt20 {
+    --application-input-width: 22em;
+    width: 22em;
+}
+
+input.application-input-txt30 {
+    --application-input-width: 32em;
+    width: 32em;
+}
+
+input.application-input-txt50 {
+    --application-input-width: 52em;
+    width: 52em;
+}
+
+
+/*
+ * 対象クラスを付けた入力欄だけ、既存の!important付き幅指定を上書きする。
+ * input-group-fieldの装飾を保ち、枠線込みの幅を親幅以内に収める。
+ */
+input[type="text"].application-input-width,
+input[type="password"].application-input-width,
+input[type="tel"].application-input-width {
+    box-sizing: border-box;
+    width: var(--application-input-width) !important;
+    max-width: 100%;
+    min-width: 0;
+    flex: 0 0 auto;
+}
+
+input.application-input-date8 {
+    --application-input-width: 8.75em;
+}
+
+input.application-input-date8.calendar-200 {
+    --application-input-width: 12.5em;
+}
+
+input.application-input-auth-code {
+    --application-input-width: 12em;
+}
+
+.application-input-container {
+    max-width: 100%;
+    min-width: 0;
+}
+
+/* 行幅が不足する場合は、50文字欄をラベルの下へ折り返す。 */
+.cell.application-input-txt50-cell {
+    flex: 1 1 52em;
+}
+
+/* 対象グループだけ、ライブラリのPC向け1px・モバイル向け100%の強制幅を解除する。 */
+.input-group.application-input-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    width: auto !important;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.input-group.application-input-group > input.application-input-width {
+    flex-shrink: 1;
+}
+
+.input-group.application-input-group > .input-group-label,
+.input-group.application-input-group > .input-group-button {
+    width: auto;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: break-word;
 }
