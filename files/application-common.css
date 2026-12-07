@@ -5,8 +5,8 @@
 }
 
 .normal-common-label {
-    background-color: #BBDAFF !important;
-    color: #EE3A3A !important;
+	background-color: #bbdaff !important;
+	color: #ee3a3a !important;
 }
 
 .io-contents {
@@ -39,22 +39,22 @@ select {
 	width: 100% !important;
 }
 
-.dropdown.menu > li.opens-left > .is-dropdown-submenu{
-    right: 0 !important;
+.dropdown.menu > li.opens-left > .is-dropdown-submenu {
+	right: 0 !important;
 }
 
-.is-dropdown-submenu-parent.opens-inner>.is-dropdown-submenu{
+.is-dropdown-submenu-parent.opens-inner > .is-dropdown-submenu {
 	right: 0;
 }
 .accident-date-wrapper {
-    display: flex !important;
+	display: flex !important;
 }
 .accident-date-wrapper select {
 	width: auto !important;
 }
 .error-messages {
 	font-size: 14px !important;
-    margin-bottom: 2px !important;
+	margin-bottom: 2px !important;
 }
 /* Desktop (1281px and up) */
 @media screen and (min-width: 1281px) {
@@ -71,12 +71,12 @@ select {
 		white-space: normal;
 		word-break: break-word;
 	}
-    .accident-date-label {
-        padding-left: 10px !important;
-    }
-    .accident-date-span {
-        padding-right: 0 !important;
-    }
+	.accident-date-label {
+		padding-left: 10px !important;
+	}
+	.accident-date-span {
+		padding-right: 0 !important;
+	}
 }
 
 /* Smartphone and Tablets */
@@ -124,7 +124,7 @@ select {
 		flex: 1 1 100%;
 		text-align: left;
 	}
-	fieldset.radio-group label[for], 
+	fieldset.radio-group label[for],
 	fieldset.checkbox-group label[for] {
 		display: flex !important;
 		align-items: baseline;
@@ -145,13 +145,13 @@ select {
 		margin: 0 !important;
 		top: auto !important;
 		z-index: 5;
-	}  
+	}
 }
 
 /* Smartphone */
 @media screen and (max-width: 640px) {
-	.io-table-list.grid-container>.grid-x>.cell, 
-	.io-table-list.grid-container>.grid-x>.cell.table-list-title {
+	.io-table-list.grid-container > .grid-x > .cell,
+	.io-table-list.grid-container > .grid-x > .cell.table-list-title {
 		border-left: 1px solid #a3a3a3 !important;
 		border-right: 1px solid #a3a3a3 !important;
 	}
@@ -161,13 +161,13 @@ select {
 	#div-payment-method .input-group {
 		display: block !important;
 	}
-	#contractor-birthdate .input-group-label, 
+	#contractor-birthdate .input-group-label,
 	#insured-birthdate .input-group-label {
 		flex-grow: 1;
 		padding-right: 4px !important;
 		padding-left: 4px !important;
 	}
-	#contractor-birthdate select, 
+	#contractor-birthdate select,
 	#insured-birthdate select {
 		margin-right: 4px !important;
 		width: 100% !important;
@@ -191,14 +191,14 @@ select {
 	#contract-type-selection-content {
 		padding-top: 20px !important;
 	}
-	.io-page-title .top-bar-right>ul.menu>li>a>span {
+	.io-page-title .top-bar-right > ul.menu > li > a > span {
 		padding: 0 5px !important;
 		font-size: 14px;
 	}
 	.io-page-title .page-title {
 		padding-left: 10px !important;
 	}
-	.io-contents>.accordion-item>.accordion-header.system-error {
+	.io-contents > .accordion-item > .accordion-header.system-error {
 		height: 60px;
 	}
 	#premium-payment-process-error-article .grid-container {
@@ -217,12 +217,11 @@ select {
 		padding: 15px !important;
 	}
 	.accident-date-wrapper {
-        display: block !important;
-    }
+		display: block !important;
+	}
 	.accident-date-margin {
-        margin-top: 0.5rem !important;
-    }
-    
+		margin-top: 0.5rem !important;
+	}
 }
 
 @media screen and (min-width: 640px) {
@@ -238,51 +237,50 @@ input.application-input-txt10,
 input.application-input-txt20,
 input.application-input-txt30,
 input.application-input-txt50 {
-    box-sizing: border-box;
-    max-width: 100%;
-    flex: 0 0 auto;
+	box-sizing: border-box;
+	max-width: 100%;
+	flex: 0 0 auto;
 }
 
 input.application-input-num3 {
-    --application-input-width: 3.8em;
-    width: 3.8em;
+	--application-input-width: 3.8em;
+	width: 3.8em;
 }
 
 input.application-input-num4 {
-    --application-input-width: 4.4em;
-    width: 4.4em;
+	--application-input-width: 4.4em;
+	width: 4.4em;
 }
 
 input.application-input-num6 {
-    --application-input-width: 5.6em;
-    width: 5.6em;
+	--application-input-width: 5.6em;
+	width: 5.6em;
 }
 
 input.application-input-num7 {
-    --application-input-width: 6.2em;
-    width: 6.2em;
+	--application-input-width: 6.2em;
+	width: 6.2em;
 }
 
 input.application-input-txt10 {
-    --application-input-width: 12em;
-    width: 12em;
+	--application-input-width: 12em;
+	width: 12em;
 }
 
 input.application-input-txt20 {
-    --application-input-width: 22em;
-    width: 22em;
+	--application-input-width: 22em;
+	width: 22em;
 }
 
 input.application-input-txt30 {
-    --application-input-width: 32em;
-    width: 32em;
+	--application-input-width: 32em;
+	width: 32em;
 }
 
 input.application-input-txt50 {
-    --application-input-width: 52em;
-    width: 52em;
+	--application-input-width: 52em;
+	width: 52em;
 }
-
 
 /*
  * 対象クラスを付けた入力欄だけ、既存の!important付き幅指定を上書きする。
@@ -291,71 +289,71 @@ input.application-input-txt50 {
 input[type="text"].application-input-width,
 input[type="password"].application-input-width,
 input[type="tel"].application-input-width {
-    box-sizing: border-box;
-    width: var(--application-input-width) !important;
-    max-width: 100%;
-    min-width: 0;
-    flex: 0 0 auto;
+	box-sizing: border-box;
+	width: var(--application-input-width) !important;
+	max-width: 100%;
+	min-width: 0;
+	flex: 0 0 auto;
 }
 
 input.application-input-date8 {
-    --application-input-width: 8.75em;
+	--application-input-width: 8.75em;
 }
 
 input.application-input-date8.calendar-200 {
-    --application-input-width: 12.5em;
+	--application-input-width: 12.5em;
 }
 
 input.application-input-auth-code {
-    --application-input-width: 12em;
+	--application-input-width: 12em;
 }
 
 .application-input-container {
-    max-width: 100%;
-    min-width: 0;
+	max-width: 100%;
+	min-width: 0;
 }
 
 /* 行幅が不足する場合は、50文字欄をラベルの下へ折り返す。 */
 .cell.application-input-txt50-cell {
-    flex: 1 1 52em;
+	flex: 1 1 52em;
 }
 
 /* 親幅が不足する50文字欄は、ラベルと入力欄を同じ幅で上下配置する。 */
 .application-input-txt50-row {
-    container-type: inline-size;
+	container-type: inline-size;
 }
 
 /* 52emを10/12幅に配置できる親幅（62.4em）を境界とする。 */
 @container (max-width: 62.4em) {
-    .application-input-txt50-row > .cell {
-        width: 100%;
-    }
+	.application-input-txt50-row > .cell {
+		width: 100%;
+	}
 
-    .io-table-list.grid-container > .application-input-txt50-row > .cell.table-list-title,
-    .io-table-list.grid-container > .application-input-txt50-row > .cell.application-input-txt50-cell {
-        border-left: 1px solid #a3a3a3;
-        border-right: 1px solid #a3a3a3;
-    }
+	.io-table-list.grid-container > .application-input-txt50-row > .cell.table-list-title,
+	.io-table-list.grid-container > .application-input-txt50-row > .cell.application-input-txt50-cell {
+		border-left: 1px solid #a3a3a3;
+		border-right: 1px solid #a3a3a3;
+	}
 }
 
 /* 対象グループだけ、ライブラリのPC向け1px・モバイル向け100%の強制幅を解除する。 */
 .input-group.application-input-group {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    width: auto !important;
-    max-width: 100%;
-    min-width: 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	width: auto !important;
+	max-width: 100%;
+	min-width: 0;
 }
 
 .input-group.application-input-group > input.application-input-width {
-    flex-shrink: 1;
+	flex-shrink: 1;
 }
 
 .input-group.application-input-group > .input-group-label,
 .input-group.application-input-group > .input-group-button {
-    width: auto;
-    max-width: 100%;
-    white-space: normal;
-    overflow-wrap: break-word;
+	width: auto;
+	max-width: 100%;
+	white-space: normal;
+	overflow-wrap: break-word;
 }
