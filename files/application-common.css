@@ -11,7 +11,7 @@
 
 .io-contents {
 	min-height: initial;
-	padding-bottom: 64px;
+	padding-bottom: 44px;
 }
 
 .io-footer {
@@ -145,9 +145,6 @@ select {
 		margin: 0 !important;
 		top: auto !important;
 		z-index: 5;
-		transform: none !important;
-		-webkit-transform: none !important;
-		background-color : #ff6600;
 	}
 }
 
