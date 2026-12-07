@@ -16,7 +16,9 @@
 	body { margin: 0; font-family: sans-serif; background: #f2f2f2; line-height: 1.5; }
 
 	.hd { height: 56px; background: #083d82; color: #fff; display: flex; align-items: center; padding: 0 12px; font-weight: bold; z-index: 10; }
-	.ft { height: 64px; background: #fff; box-shadow: 0 -3px 10px rgba(114, 114, 138, .32); padding: 12px 10px; display: flex; gap: 10px; z-index: 5; }
+	.ft { min-height: 64px; background: #fff; box-shadow: 0 -3px 10px rgba(114, 114, 138, .32); padding: 12px 10px; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 10px; z-index: 5; }
+	.ft button { height: 40px; }
+	#probe { position: fixed; visibility: hidden; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 	.ft button { flex: 1; font-size: 16px; border: 1px solid #083d82; background: #083d82; color: #fff; border-radius: 4px; }
 	.ft button.sec { background: #fff; color: #083d82; }
 
@@ -59,6 +61,7 @@
 	</footer>
 
 	<div id="dbg"></div>
+	<div id="probe"></div>
 
 	<script>
 		var names = [
@@ -93,6 +96,7 @@
 		var ft = document.querySelector('.ft');
 		var hd = document.querySelector('.hd');
 		var dbg = document.getElementById('dbg');
+		var probe = document.getElementById('probe');
 
 		function update() {
 			var vv = window.visualViewport;
@@ -109,7 +113,8 @@
 				'vv.height   : ' + (vv ? vv.height.toFixed(1) : '-') + '\n' +
 				'vv.offsetTop: ' + (vv ? vv.offsetTop.toFixed(1) : '-') + '\n' +
 				'footer.bottom: ' + r.bottom.toFixed(1) + '\n' +
-				'scrollY     : ' + Math.round(window.pageYOffset);
+				'scrollY     : ' + Math.round(window.pageYOffset) + '\n' +
+				'safe top/bot: ' + getComputedStyle(probe).paddingTop + ' / ' + getComputedStyle(probe).paddingBottom;
 		}
 		['scroll', 'resize', 'touchmove', 'touchend'].forEach(function (e) {
 			window.addEventListener(e, update, { passive: true });
