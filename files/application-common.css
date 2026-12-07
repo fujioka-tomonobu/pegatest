@@ -145,6 +145,8 @@ select {
 		margin: 0 !important;
 		top: auto !important;
 		z-index: 5;
+		transform: none !important;
+		-webkit-transform: none !important;
 	}
 }
 
